@@ -19,6 +19,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Demo accounts are created only when explicit passwords are configured.
+        // Never ship reusable default credentials in source control.
+        $adminPassword = env('CLOCKWISE_SEED_ADMIN_PASSWORD');
+        $employeePassword = env('CLOCKWISE_SEED_EMPLOYEE_PASSWORD');
+
+        if (blank($adminPassword) || blank($employeePassword)) {
+            throw new \\RuntimeException(
+                'Set CLOCKWISE_SEED_ADMIN_PASSWORD and CLOCKWISE_SEED_EMPLOYEE_PASSWORD before running the demo seeder.'
+            );
+        }
+
         // =============================================
         // USERS
         // =============================================
@@ -28,7 +39,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'admin@clockwise.my'],
             [
                 'name' => 'Ahmad Razak',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make($adminPassword),
                 'role' => 'admin',
                 'position' => 'HR Manager',
                 'hourly_rate' => 50.00,
@@ -83,7 +94,7 @@ class DatabaseSeeder extends Seeder
                 ['email' => $emp['email']],
                 [
                     'name' => $emp['name'],
-                    'password' => Hash::make('password123'),
+                    'password' => Hash::make($employeePassword),
                     'role' => 'employee',
                     'position' => $emp['position'],
                     'hourly_rate' => $emp['hourly_rate'],
@@ -400,9 +411,6 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        echo "\n✅ Database seeded successfully!\n";
-        echo "\n📧 Login Credentials:\n";
-        echo "   Admin:    admin@clockwise.my / password123\n";
-        echo "   Employee: ali@clockwise.my / password123\n\n";
+        echo "\nDemo database seeded successfully.\n";
     }
 }
