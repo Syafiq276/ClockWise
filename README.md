@@ -685,3 +685,13 @@ This project is open-sourced software licensed under the [MIT license](LICENSE).
   <br>
   <sub>Simplifying HR management, one clock-in at a time.</sub>
 </p>
+
+
+## Demo seeder credentials
+
+The demo database seeder no longer contains reusable default passwords. Before running `php artisan db:seed`, configure two strong, unique environment variables:
+
+- `CLOCKWISE_SEED_ADMIN_PASSWORD`
+- `CLOCKWISE_SEED_EMPLOYEE_PASSWORD`
+
+These values are required by the demo seeder and must be supplied through your local or hosting environment. Do not commit real passwords to Git. The public web installer has been removed; run deployment and database setup through a trusted CLI or deployment pipeline.
